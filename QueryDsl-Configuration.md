@@ -59,8 +59,11 @@ compileJava.dependsOn(generateQueryDSL)
 
 # IntelliJ IDEA
 
-* Annotation Processors 에 새로운 프로필을 만든다
-  * `QueryDsl`
+## Annotation Processors 에 새로운 프로필을 만든다 
+
+* `QueryDsl`
+
+## 새로운 프로필에 설정
 
 ![IDEA query configuration](https://i.imgur.com/aHPe1FP.png)
 
@@ -69,3 +72,7 @@ compileJava.dependsOn(generateQueryDSL)
   * `com.querydsl.apt.jpa.JPAAnnotationProcessor`
   * `lombok.launch.AnnotationProcessorHider$AnnotationProcessor`
 * [확인]
+
+## 새로운 프로필을 적용
+
+* 적용할 모듈을 선택 후 적용한다.
