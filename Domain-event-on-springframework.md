@@ -116,16 +116,13 @@ public class Partner {
      * @param user 차단하는 사용자
      */
     public void block(Partner user) {
-        // 관리자는 차단 불가능 합니다.
-        if (this.isAdmin()) {
-            throw new ImpossibleBlockException("Admin can't blocking : " + userId);
-        }
         // 자기자신을 차단할 수 없음
         if (partnerNo.equals(user.getPartnerNo())) {
             throw new ImpossibleBlockException("Can't block myself : " + userId);
         }
         this.block = true;
         this.cau.update(user);    // 마지막 수정자, 수정일시 변경
+        // 차단 도메인 이벤트 발행 !!!
         Events.publish(new PartnerBlockedEvent(this, user));
     }
 }
