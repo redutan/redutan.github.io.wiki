@@ -7,6 +7,8 @@
 * OneToMany : LAZY
 * ManyToOne : EAGER
 
+// FIXME 위 내용이 맞는지 확인요망
+
 ## 하지만..
 
 모든 로딩 전략은 LAZY로 설정하고, **필요에 따라서 EAGER 설정**을 하는 것이 나은 것 같다.
