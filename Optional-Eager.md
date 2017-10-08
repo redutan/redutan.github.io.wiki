@@ -16,6 +16,7 @@
 # Eager by QueryDsl
 
 * `fetchJoin()`을 이용하면 됨
+* querydsl version : `4.1.4` 기준
 
 `NoticeRepositoryImpl.java`
 ```java
