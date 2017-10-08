@@ -185,7 +185,7 @@ public class PartnerEventHandler {
 
 ## Domain event sequence diagram example
 
-```{r Domain event sequence diagram example, echo=FALSE}
+```{r echo=FALSE}
 @startuml
 autonumber
 actor Client
