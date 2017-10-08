@@ -59,6 +59,8 @@ compileJava.dependsOn(generateQueryDSL)
 
 # IntelliJ IDEA
 
+[IDEA query configuration](https://i.imgur.com/XZg1UzT.png)
+
 ![IDEA query configuration](https://imgur.com/XZg1UzT)
 
 * **Module content root** 를 선택
