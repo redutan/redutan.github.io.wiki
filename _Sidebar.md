@@ -2,6 +2,7 @@
 * [JPA Create And Update](JPA-Create-And-Update-Value)
 * [Optional Eager](Optional-Eager)
 * [QueryDsl Configuration](QueryDsl-Configuration-(Gradle,-IDEA))
+* [QueryDal More Type safety]
 
 [DDD](DDD)
-* [Domain event on springframework](Domain-event-on-springframework) 
+* [Domain Event on Springframework](Domain-event-on-springframework) 
