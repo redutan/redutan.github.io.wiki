@@ -183,7 +183,9 @@ public class PartnerEventHandler {
 
 # PlanUml
 
-```uml
+## Domain event sequence diagram example
+
+```
 @startuml
 autonumber
 actor Client
