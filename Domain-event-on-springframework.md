@@ -1,3 +1,7 @@
+# Domain event sequence diagram example
+
+![Domain event sequence diagram example](http://www.plantuml.com/plantuml/svg/TKz92iCm3Bpx5Vw0-u1GScWezDWlo0jKr1kE7CZlgso54lTW3vfDDbHAiGRjYW13gSZ1euia-23DyWc58ckP4GrcY2GFykQJUJjxdnQ_IP5AyeUsaW-8rdDugrJzhdLw2Ofzagfl5NRhFLvorHx7bsXOrBVnPrk3K_sG0hzzPWXCRP_52SZ9azB8NzN9PTtVXWy0)
+
 # Domain event configuration
 
 도메인 이벤트가 발행가능하게 하는 환경
@@ -176,3 +180,22 @@ public class PartnerEventHandler {
 # Reference
 
 * [스프링 ApplicationEventPublisher, @EventListener, @TransactionalEventListener를 이용한 도메인 이벤트 처리 : 자바캔(Java Can Do IT)](http://javacan.tistory.com/entry/Handle-DomainEvent-with-Spring-ApplicationEventPublisher-EventListener-TransactionalEventListener)
+
+# PlanUml
+
+```uml
+@startuml
+autonumber
+actor Client
+entity Partner
+participant  PartnerBlockedEvent
+control PartnerEventHandler
+Client->Partner:block
+Partner -> PartnerBlockedEvent:Events.publish
+PartnerBlockedEvent-->PartnerEventHandler
+PartnerEventHandler->CompanyCommander
+activate CompanyCommander
+PartnerEventHandler<-CompanyCommander
+deactivate CompanyCommander
+@enduml
+```
