@@ -1,0 +1,177 @@
+# Event
+
+도메인 이벤트가 발행가능하게 하는 환경
+
+`DomainEvent.java`
+```java
+/**
+ * 도메인 이벤트 마커 인터페이스
+ */
+public interface DomainEvent {
+}
+```
+
+* 스프링에서 제공하는 `org.springframework.context.ApplicationEvent`를 상속 사용하는 것도 좋은 선택
+
+> 개인적으로 상속을 별로 좋아하지 않아서 필요한 인터페이스를 정의해서 사용하는 것을 선호함
+
+`Events.java`
+```java
+public class Events {
+    private static ThreadLocal<ApplicationEventPublisher> publisherLocal = new ThreadLocal<>();
+
+    public static void publish(DomainEvent event) {
+        if (event == null) {
+            return;
+        }
+        if (publisherLocal.get() != null) {
+            publisherLocal.get().publishEvent(event);
+        }
+    }
+
+    static void setPublisher(ApplicationEventPublisher publisher) {
+        publisherLocal.set(publisher);
+    }
+
+
+    static void reset() {
+        publisherLocal.remove();
+    }
+}
+```
+
+* 도메인 이벤트 편의 유틸리티
+
+`EventPublisherAspect.java`
+```java
+@Aspect
+@Component
+@Slf4j
+public class EventPublisherAspect implements ApplicationEventPublisherAware {
+
+    private ApplicationEventPublisher publisher;
+    private ThreadLocal<Boolean> appliedLocal = new ThreadLocal<>();
+
+    @Around("@annotation(org.springframework.transaction.annotation.Transactional)")
+    public Object handleEvent(ProceedingJoinPoint joinPoint) throws Throwable {
+        Boolean appliedValue = appliedLocal.get();
+        boolean nested;
+        if (appliedValue != null && appliedValue) {
+            nested = true;
+        } else {
+            nested = false;
+            appliedLocal.set(Boolean.TRUE);
+        }
+        if (!nested) Events.setPublisher(publisher);
+        try {
+            return joinPoint.proceed();
+        } finally {
+            if (!nested) {
+                Events.reset();
+                appliedLocal.remove();
+            }
+        }
+    }
+
+    @Override
+    public void setApplicationEventPublisher(ApplicationEventPublisher eventPublisher) {
+        this.publisher = eventPublisher;
+    }
+}
+```
+
+* `ThreadLocal`과 스프링의 `@Aspect`를 이용하여 트랜잭션 내에서 이벤트 발행 및 구독이 가능하게 처리하는 컴포넌트
+
+# Client
+
+실제 이벤트를 발행하고 구독
+
+`PartnerBlockedEvent.java`
+```java
+/**
+ * 협력사 차단 이벤트
+ * <p>
+ *     1. 관리하는 업체를 상위 협력사로 이관
+ * </p>
+ * @see PartnerEventHandler#handle(PartnerBlockedEvent)
+ */
+@Value
+public class PartnerBlockedEvent implements DomainEvent {
+    @NonNull
+    private Partner partner;
+    @NonNull
+    private Partner publishUser;
+}
+```
+
+* 실제 구상 도메인 이벤트를 정의
+
+`Partner.java`
+```java
+@Entity
+public class Partner {
+    // ...
+    /**
+     * 현 협력사를 차단
+     * @param user 차단하는 사용자
+     */
+    public void block(Partner user) {
+        // 관리자는 차단 불가능 합니다.
+        if (this.isAdmin()) {
+            throw new ImpossibleBlockException("Admin can't blocking : " + userId);
+        }
+        // 자기자신을 차단할 수 없음
+        if (partnerNo.equals(user.getPartnerNo())) {
+            throw new ImpossibleBlockException("Can't block myself : " + userId);
+        }
+        this.block = true;
+        this.cau.update(user);    // 마지막 수정자, 수정일시 변경
+        Events.publish(new PartnerBlockedEvent(this, user));
+    }
+}
+```
+
+* Entity(도메인 객체) 내에서 실제 구상 이벤트를 발행!!!
+
+`PartnerEventHandler.java`
+```java
+/**
+ * 협력사 도메인 이벤트 처리 컴포넌트
+ */
+@Component
+@Slf4j
+public class PartnerEventHandler {
+    private final CompanyCommander companyCommander;
+
+    @Autowired
+    public PartnerEventHandler(CompanyCommander companyCommander) {
+        this.companyCommander = companyCommander;
+    }
+
+    /**
+     * 협력사 차단 이벤트 처리 - 동일 트랜잭션 내 처리(BEFORE_COMMIT)
+     * <p>
+     *     협력사가 관리하는 하위 업체들을 상위 업체들로 이관
+     * </p>
+     * @param event 협력사 차단 이벤트
+     */
+    @TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+    public void handle(PartnerBlockedEvent event) {
+        // 차단된 협력사
+        Partner partner = event.getPartner();
+        companyCommander.moveCompanies(partner);
+        // ...
+        // 구독 내 이벤트 발행이므로 정상적으로 발행되지 않음 !!!
+        anotherPatner.block(event.getPublishUser());
+    }
+}
+```
+
+* 실제 구상 도메인 이벤트를 구독해서 처리
+* 필요에 따라서 같은 트랜잭션 내에서 처리하거나 트랜잭션 외(AFTER_COMMIT)로 처리 할 수 있음
+  * 위와 같은 경우에는 같은 트랜잭션이지만 Mail, SMS 발송의 경우에는 트랜잭션 외로 처리하면 좋을 것 같다.
+* 재미있는 점은 **이벤트 구독 컴포넌트 내에서 다시 이벤트를 발행하면 정상적으로 발행되지 않는다.**
+
+# Reference
+
+* [스프링 ApplicationEventPublisher, @EventListener, @TransactionalEventListener를 이용한 도메인 이벤트 처리 : 자바캔(Java Can Do IT)](http://javacan.tistory.com/entry/Handle-DomainEvent-with-Spring-ApplicationEventPublisher-EventListener-TransactionalEventListener)
