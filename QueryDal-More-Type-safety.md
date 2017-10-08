@@ -1,0 +1,40 @@
+# Projections.constructor
+
+* `Projections.constructor` 를 사용하는 경우 생성자의 시그네쳐가 변경되는 경우 컴파일 시 오류를 찾을 수 없음.
+
+## AS-IS
+
+`???Repository.java`
+```java
+QPartner partner = QPartner.partner;
+QCompany company = QCompany.company;
+
+return from(partner, company)
+    .where(predicate)
+    .select(Projections.constructor(PartnerSummary.class, partner, company))
+    .fetch();
+```
+
+## TO-BE
+
+`???Repository.java`
+```java
+QPartner partner = QPartner.partner;
+QCompany company = QCompany.company;
+
+return from(partner, company)
+    .where(predicate)
+    .select(new PartnerSummary(partner, company))
+    .fetch();
+```
+
+```java
+@Value
+public class PartnerSummary {
+    @QueryProjection
+    public PartnerSummary(Partner partner, Company company) {
+        // ...
+    }
+}
+```
+* 출력용 DTO에 `@QueryProjection`를 설정해서 해당 생성자의 QType를 만들어서 사용한다.
