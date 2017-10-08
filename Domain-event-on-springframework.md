@@ -1,4 +1,4 @@
-# Event
+# Domain event configuration
 
 도메인 이벤트가 발행가능하게 하는 환경
 
@@ -82,7 +82,7 @@ public class EventPublisherAspect implements ApplicationEventPublisherAware {
 
 * `ThreadLocal`과 스프링의 `@Aspect`를 이용하여 트랜잭션 내에서 이벤트 발행 및 구독이 가능하게 처리하는 컴포넌트
 
-# Client
+# Publish, Subscribe and Event
 
 실제 이벤트를 발행하고 구독
 
