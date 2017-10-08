@@ -5,15 +5,19 @@
 * 오프라인 낙관적 잠금이 필요하면 `@Version` 을 사용한다.
 * `enum` 의 경우 String으로 하되 여유가 되면 @Convert를 사용하는 것이 더 낫다.
 * 등록 수정 정보는 상속을 이용하기 보다는 등록 & 수정 값객체를 이용하는 것이 더 나은 것 같다.
+* 도메인 표현력을 가지는 **정적 생성자 메소드**가 좋은 것 같다. 생성자가 한 개 이상인 경우가 많다.
 
 # Lombok
 
 * `@Data` 는 사용하지 않는다.
   * 물론 클래스 레벨로 `@Setter`도 사용하지 않는다.
   * `@Getter` 만 선언하고 변경이 필요한 경우에 해당하는 변경메소드를 제공한다.
-* `@EqualsAndHashCode` 연관관계 필드는 무조건 `exclude`에 포함 : `@EqualsAndHashCode(exclude = {"partner", "ads"})` 
-* `@ToString` 연관관계 필드는 무조건 `exclude`에 포함 : `@ToString(exclude = {"partner", "ads"})`
-* 기본 생성자는 존재(JPA 스팩)하되 가능한 노출하지 않는다 : `@NoArgsConstructor(access = AccessLevel.PROTECTED)`
+* `@EqualsAndHashCode` 연관관계 필드는 무조건 `exclude`에 포함
+  * `@EqualsAndHashCode(exclude = {"partner", "ads"})` 
+* `@ToString` 연관관계 필드는 무조건 `exclude`에 포함
+  * `@ToString(exclude = {"partner", "ads"})`
+* 기본 생성자는 존재(JPA 스팩)하되 가능한 노출하지 않는다
+  * `@NoArgsConstructor(access = AccessLevel.PROTECTED)`
 
 # Sample source
 ```java
