@@ -1,0 +1,1 @@
+* [JPA Tips](/redutan/redutan.github.io/wiki/JPA-Tips-(Lombok,-...))
