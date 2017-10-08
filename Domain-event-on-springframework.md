@@ -1,6 +1,6 @@
 # Domain event sequence diagram example
 
-![Domain event sequence diagram example](http://www.plantuml.com/plantuml/svg/TKz92iCm3Bpx5Vw0-u1GScWezDWlo0jKr1kE7CZlgso54lTW3vfDDbHAiGRjYW13gSZ1euia-23DyWc58ckP4GrcY2GFykQJUJjxdnQ_IP5AyeUsaW-8rdDugrJzhdLw2Ofzagfl5NRhFLvorHx7bsXOrBVnPrk3K_sG0hzzPWXCRP_52SZ9azB8NzN9PTtVXWy0)
+![Domain event sequence diagram example](http://www.plantuml.com/plantuml/svg/TK_B2SCm3Brx2Y_W3c1A3Ws57hk2Vr1JMpQEd9Bje_nA8Uv12BsV95KnGOtQ5QOCfiBxu1qWe_8uyQSg2CHbwjxuh03v0Tv2Cczdx-EYDmcmf71mA_XGO0EPjqZHxPpKYv7j4nTTAr22-x06BhunlolaEWoNN7Nmmuir9ABhKwJx9sgHeErXFofq_CGq_5TnKbdtDs46)
 
 # Domain event configuration
 
@@ -193,8 +193,8 @@ entity Partner
 participant  PartnerBlockedEvent
 control PartnerEventHandler
 Client->Partner:block
-Partner -> PartnerBlockedEvent:Events.publish
-PartnerBlockedEvent-->PartnerEventHandler
+Partner -> PartnerBlockedEvent:new
+PartnerBlockedEvent-->PartnerEventHandler:Events.publish
 PartnerEventHandler->CompanyCommander
 activate CompanyCommander
 PartnerEventHandler<-CompanyCommander
