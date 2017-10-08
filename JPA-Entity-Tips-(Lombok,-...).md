@@ -27,24 +27,37 @@
 @EqualsAndHashCode
 @AllArgsConstructor
 public class CreateAndUpdate {
-    // ...
+    public static final String CN_CREATE_USER_NO = "CREATE_USER_NO";
+    public static final String CN_CREATED_AT = "CREATED_AT";
+    public static final String CN_UPDATE_USER_NO = "UPDATE_USER_NO";
+    public static final String CN_UPDATED_AT = "UPDATED_AT";
+
+    public static final String DB_CURRENT_TIMESTAMP = "CURRENT_TIMESTAMP";
+    /**
+     * 등록 회원번호
+     */
     @Column(name = CN_CREATE_USER_NO, nullable = false, updatable = false)
     private final Long createUserNo;
-
+    /**
+     * 등록일시
+     */
     @ColumnDefault(DB_CURRENT_TIMESTAMP)
     @Generated(GenerationTime.INSERT)
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = CN_CREATED_AT, nullable = false, insertable = false, updatable = false)
     private final Date createdAt;
-
+    /**
+     * 수정 회원번호
+     */
     @Column(name = CN_UPDATE_USER_NO, insertable = false)
     private Long updateUserNo;
-
+    /**
+     * 수정일시
+     */
     @Temporal(TemporalType.TIMESTAMP)
     @Column(name = CN_UPDATED_AT, insertable = false)
     private Date updatedAt;
 
-    // For JPA
     protected CreateAndUpdate() {
         this.createUserNo = null;
         this.createdAt = null;
@@ -64,7 +77,21 @@ public class CreateAndUpdate {
         this.updateUserNo = updateUserNo;
         this.updatedAt = new Date();
     }
-    // ...
+
+    public void checkPreInsert() {
+        if (createUserNo == null) {
+            throw new IllegalStateException("'createUserNo' not exist when create");
+        }
+    }
+
+    public void checkPreUpdate() {
+        if (createUserNo == null) {
+            throw new IllegalStateException("'createUserNo' not exist when update");
+        }
+        if (updateUserNo == null) {
+            throw new IllegalStateException("'updateUserNo' not exist when update");
+        }
+    }
 }
 ```
 
