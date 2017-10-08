@@ -59,9 +59,7 @@ compileJava.dependsOn(generateQueryDSL)
 
 # IntelliJ IDEA
 
-[IDEA query configuration](https://i.imgur.com/XZg1UzT.png)
-
-![IDEA query configuration](https://imgur.com/XZg1UzT)
+![IDEA query configuration](https://i.imgur.com/aHPe1FP.png)
 
 * **Module content root** 를 선택
 * **Annotation Processor를 영역 하단 +를 선택** 해서 직접 등록한다.
