@@ -59,6 +59,9 @@ compileJava.dependsOn(generateQueryDSL)
 
 # IntelliJ IDEA
 
+* Annotation Processors 에 새로운 프로필을 만든다
+  * `QueryDsl`
+
 ![IDEA query configuration](https://i.imgur.com/aHPe1FP.png)
 
 * **Module content root** 를 선택
