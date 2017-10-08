@@ -1,3 +1,161 @@
+# Basic
+
+* 테이블명은 명시적으로 선언하는 것이 좋다. : `@Table(name = "COMPANY")`
+* EAGER 전략을 위한 `@NamedEntityGraph`는 Entity에 정의해서 재사용하자.
+* 오프라인 낙관적 잠금이 필요하면 `@Version` 을 사용한다.
+* `enum` 의 경우 String으로 하되 여유가 되면 @Convert를 사용하는 것이 더 낫다.
+* 등록 수정 정보는 상속을 이용하기 보다는 등록 & 수정 값객체를 이용하는 것이 더 나은 것 같다.
+
+## Create And Update 값객체 비교
+
+### 상속
+
+* 개인적으로 비권장
+
+```java
+// TODO
+```
+
+### `CreateAndUpdate`
+
+* 등록과 수정정보과 통합된 형태의 값객체
+
+```java
+@Embeddable
+@Getter
+@ToString
+@EqualsAndHashCode
+@AllArgsConstructor
+public class CreateAndUpdate {
+    // ...
+    @Column(name = CN_CREATE_USER_NO, nullable = false, updatable = false)
+    private final Long createUserNo;
+
+    @ColumnDefault(DB_CURRENT_TIMESTAMP)
+    @Generated(GenerationTime.INSERT)
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = CN_CREATED_AT, nullable = false, insertable = false, updatable = false)
+    private final Date createdAt;
+
+    @Column(name = CN_UPDATE_USER_NO, insertable = false)
+    private Long updateUserNo;
+
+    @Temporal(TemporalType.TIMESTAMP)
+    @Column(name = CN_UPDATED_AT, insertable = false)
+    private Date updatedAt;
+
+    // For JPA
+    protected CreateAndUpdate() {
+        this.createUserNo = null;
+        this.createdAt = null;
+    }
+    private CreateAndUpdate(Long createUserNo) {
+        this.createUserNo = createUserNo;
+        this.createdAt = null;
+        this.updateUserNo = null;
+        this.updatedAt = null;
+    }
+
+    public static CreateAndUpdate create(@NonNull Long createUserNo) {
+        return new CreateAndUpdate(createUserNo);
+    }
+
+    public void update(@NonNull Long updateUserNo) {
+        this.updateUserNo = updateUserNo;
+        this.updatedAt = new Date();
+    }
+    // ...
+}
+```
+
+### `Register`, `Modify`
+
+* 등록과 수정정보과 분리된 형태의 값객체
+
+*Storeable*
+```java
+public interface Storeable {
+    String getMemberId();
+    ZonedDateTime getTs();
+}
+```
+
+*Register*
+```java
+@Value
+@Embeddable
+@AllArgsConstructor
+public class Register implements Storeable, Serializable {
+    private static final long serialVersionUID = 6901279822511498217L;
+    @Column(name = "register_member_id", length = 100, nullable = false, updatable = false)
+    private final String memberId;
+
+    @Generated(GenerationTime.INSERT)
+    @ColumnDefault(DB_CURRENT_TIMESTAMP)
+    @Column(name = "register_ts", nullable = false, insertable = false, updatable = false)
+    private final ZonedDateTime ts;
+
+    // for JPA
+    protected Register() {
+        this.memberId = null;
+        this.ts = null;
+    }
+
+    public static Register create(String registerMemberId) {
+        if (StringUtils.isBlank(registerMemberId)) {
+            throw new IllegalArgumentException("'registerMemberId' is blank");
+        }
+        return new Register(registerMemberId, ZonedDateTime.now());
+    }
+
+    public boolean isEmpty() {
+        return memberId == null && ts == null;
+    }
+}
+```
+
+*Modify*
+```java
+@Value
+@Embeddable
+@AllArgsConstructor
+public class Modify implements Storeable, Serializable {
+    public static final String DB_CURRENT_TIMESTAMP = "CURRENT_TIMESTAMP";
+    private static final long serialVersionUID = -1206032844696773181L;
+
+    @Column(name = "modify_member_id", length = 100, nullable = false)
+    private String memberId;
+
+    //    @Generated(GenerationTime.INSERT) // 이 부분은 고민 중
+    @ColumnDefault(DB_CURRENT_TIMESTAMP)
+    @Column(name = "modify_ts", insertable = false, nullable = false)
+    private ZonedDateTime ts;
+
+    // for JPA
+    protected Modify() {
+        this.memberId = null;
+        this.ts = null;
+    }
+
+    public static Modify create(String modifyMemberId) {
+        if (StringUtils.isBlank(modifyMemberId)) {
+            throw new IllegalArgumentException("'modifyMemberId' is blank");
+        }
+        return new Modify(modifyMemberId, ZonedDateTime.now());
+    }
+}
+```
+
+# Lombok
+
+* `@Data` 는 사용하지 않는다.
+  * 물론 클래스 레벨로 `@Setter`도 사용하지 않는다.
+  * `@Getter` 만 선언하고 변경이 필요한 경우에 해당하는 변경메소드를 제공한다.
+* `@EqualsAndHashCode` 연관관계 필드는 무조건 `exclude`에 포함 : `@EqualsAndHashCode(exclude = {"partner", "ads"})` 
+* `@ToString` 연관관계 필드는 무조건 `exclude`에 포함 : `@ToString(exclude = {"partner", "ads"})`
+* 기본 생성자는 존재(JPA 스팩)하되 가능한 노출하지 않는다 : `@NoArgsConstructor(access = AccessLevel.PROTECTED)`
+
+# Sample source
 ```java
 /**
  * 업체 Entity
