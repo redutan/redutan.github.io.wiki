@@ -6,7 +6,7 @@
 
 ## AS-IS
 
-`???Repository.java`
+`PartnerRepository.java`
 ```java
 QPartner partner = QPartner.partner;
 QCompany company = QCompany.company;
@@ -19,7 +19,7 @@ return from(partner, company)
 
 ## TO-BE
 
-`???Repository.java`
+`PartnerRepository.java`
 ```java
 QPartner partner = QPartner.partner;
 QCompany company = QCompany.company;
@@ -30,6 +30,7 @@ return from(partner, company)
     .fetch();
 ```
 
+`PartnerSummary.java`
 ```java
 @Value
 public class PartnerSummary {
@@ -40,3 +41,7 @@ public class PartnerSummary {
 }
 ```
 * 출력용 DTO에 `@QueryProjection`를 설정해서 해당 생성자의 QType를 만들어서 사용한다.
+
+# Conclusion
+
+`Projections.constructor` 보다 DTO 생성자에 `@QueryProjection`를 설정해서 해당 생성자의 QType를 만들어서 사용하는 것이 더 **Type-safety**하다.
