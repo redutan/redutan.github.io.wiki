@@ -44,4 +44,5 @@ public class PartnerSummary {
 
 # Conclusion
 
-`Projections.constructor` 보다 DTO 생성자에 `@QueryProjection`를 설정해서 해당 생성자의 QType를 만들어서 사용하는 것이 더 **Type-safety**하다.
+* `Projections.constructor` 보다 DTO 생성자에 `@QueryProjection`를 설정해서 해당 생성자의 QType를 만들어서 사용하는 것이 더 **Type-safety**하다.
+* 그리고 DTO 일지라도 출력(조회)를 위한 DTO 라면 값객체 형태로써 불변객체로 만드는 것이 더 **Side-effect** 없는 코드가 된다.
