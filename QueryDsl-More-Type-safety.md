@@ -26,7 +26,7 @@ QCompany company = QCompany.company;
 
 return from(partner, company)
     .where(predicate)
-    .select(new PartnerSummary(partner, company))
+    .select(new QPartnerSummary(partner, company))
     .fetch();
 ```
 
