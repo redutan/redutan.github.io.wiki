@@ -1,6 +1,6 @@
 # Domain event sequence diagram example
 
-![Domain event sequence diagram example](http://www.plantuml.com/plantuml/svg/TL3D2i8m3BxtANhKGts08Jiu18--GjS53BRfwBADlRtPduZMGmdv_fBKzXof3pKaPHt7f2kFGApa8K_wRXEJSArKTDXQOhs35n_T4vhhCEjT94xHxzm2tYmrNinhf2athgXdu-6ejbwRCXTP48mgWvjtqEUGOccwKzlN7hk7oaXCMSKW5qnIWa1Y2d605KJeP2Fv0XmiW_vMvlBEvaVLmD-45m00)
+![Domain event sequence diagram example](http://www.plantuml.com/plantuml/svg/ZL1B3i8W4Dtt52nrWGTecYviJ5nw1Gf49mBJq6bDRo_zYfQ52pBXVGT4H-WwMskV2KdeMML0Eyh20HhOJNXoWMl210cDSCHMy6nGFhMwzADUeYEFPkKcy2gSCi4yH_9ouV9wD1wEOo7qWlJMiioFKg4Lu9Z1EyWT6_VdJhzsULyBBbZ1KwJI_tZvLXq_BvykxQdfQWFj8v6L9LoyhD26xnp2i04AEHPxFOEWs_XxVfMfl8BlLD4YlzmR)
 
 # Domain event configuration
 
@@ -193,11 +193,16 @@ entity Partner
 participant  PartnerBlockedEvent
 control PartnerEventHandler
 Client->Partner:block()
-Partner -> PartnerBlockedEvent:new
-PartnerBlockedEvent-->PartnerEventHandler:Events.publish
+activate Partner
+Partner->Partner:domain logic
+Partner->PartnerBlockedEvent:new
+activate PartnerBlockedEvent
+Partner<-PartnerBlockedEvent
+deactivate PartnerBlockedEvent
+Partner-->PartnerEventHandler:Events.publish
+deactivate Partner
 PartnerEventHandler->CompanyCommander:moveCompanies()
 activate CompanyCommander
 PartnerEventHandler<-CompanyCommander
 deactivate CompanyCommander
-@enduml
-```
+@enduml```
