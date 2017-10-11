@@ -30,7 +30,7 @@ public NoticeRepositoryImpl extends BaseRepositorySupport implements NoticeCusto
                 .innerJoin(notice.partner, partner)
                 .fetchJoin()    // EAGER 로딩
                 .where(predicate)
-                .select(EXPRESSION_LIST_DETAIL);
+                .select(new QNoticeListDetail(notice, partner));
         return queryToPage(innerQuery, pageable);
     }
 ```
