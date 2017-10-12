@@ -52,6 +52,10 @@ SELECT p.*,
  WHERE // predicate to sql
 ```
 
+# CASE-WHEN subquery in projection
+
+// TODO
+
 # Subquery in WHERE Clause: in
 
 ## QueryDsl
