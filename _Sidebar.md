@@ -3,7 +3,7 @@
 * [Optional-Eager](Optional-Eager)
 * [QueryDsl-Configuration](QueryDsl-Configuration-(Gradle,-IDEA))
 * [QueryDsl-More-Type-safety](QueryDsl-More-Type-safety)
-* [QueryDsl-Sub-Query](QueryDsl-Sub-Query)
+* [QueryDsl-SubQuery](QueryDsl-SubQuery)
 
 [DDD](DDD)
 * [Domain-Event-on-Springframework](Domain-Event-on-Springframework) 
