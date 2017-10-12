@@ -48,7 +48,7 @@ SELECT p.*,
            AND ad_status = 'APPROVAL'
            AND ad_start_date < CURRENT_TIMESTAMP AND ad_end_date > CURRENT_TIMESTAMP
        ) AS AD_COUNT
-  FROM PARTNER P
+  FROM partner p
  WHERE // predicate to sql
 ```
 
@@ -74,10 +74,10 @@ predicates.and(
 ```sql
 ...
 WHERE ad IN (
-    SELECT ad_no FROM ad
-     WHERE ad_status = 'APPROVAL'
-       AND ad_start_date > CURRENT_TIMESTAMP
-       AND ad_end_date < CURRENT_TIMESTAMP
+    SELECT ad_no FROM ad iad
+     WHERE iad.ad_status = 'APPROVAL'
+       AND iad.ad_start_date > CURRENT_TIMESTAMP
+       AND iad.ad_end_date < CURRENT_TIMESTAMP
 )
 ```
 
@@ -104,9 +104,9 @@ predicates.and(cr.recommendId.eq(
 
 ```sql
 WHERE recommend_id = (
-    SELECT MAX(recommend_id) FROM recommend
-     WHERE open_ts <= CURRENT_TIMESTAMP
-       AND open_yn = 'Y'
-       AND save_type_code = 'REAL'
+    SELECT MAX(recommend_id) FROM recommend ir
+     WHERE ir.open_ts <= CURRENT_TIMESTAMP
+       AND ir.open_yn = 'Y'
+       AND ir.save_type_code = 'REAL'
 )
 ```
