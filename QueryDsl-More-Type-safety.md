@@ -20,6 +20,7 @@ return from(partner, company)
 ```
 
 *PartnerSummary의 생성자의 시그네쳐가 바뀌면 ??*
+* Runtime 시 확인가능
 
 ## TO-BE
 
@@ -35,6 +36,9 @@ return from(partner, company)
     .select(new QPartnerSummary(partner, company))
     .fetch();
 ```
+
+*PartnerSummary의 생성자의 시그네쳐가 바뀌면 ??*
+* **Compile 시 확인가능**
 
 `PartnerSummary.java`
 ```java
