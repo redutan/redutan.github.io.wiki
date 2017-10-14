@@ -19,6 +19,8 @@ return from(partner, company)
     .fetch();
 ```
 
+*PartnerSummary의 생성자의 시그네쳐가 바뀌면 ??*
+
 ## TO-BE
 
 **@QueryProjection**
@@ -38,7 +40,7 @@ return from(partner, company)
 ```java
 @Value
 public class PartnerSummary {
-    @QueryProjection
+    @QueryProjection    // !!
     public PartnerSummary(Partner partner, Company company) {
         // ...
     }
