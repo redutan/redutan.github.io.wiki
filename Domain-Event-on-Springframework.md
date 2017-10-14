@@ -157,6 +157,7 @@ public class PartnerEventSubscriber {
      * @param event 협력사 차단 이벤트
      */
     @TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
+    // @Async 비동기처리 가능
     public void subscribe(PartnerBlockedEvent event) {
         // 차단된 협력사
         Partner blockedPartner = event.getBlockedPartner();
