@@ -102,9 +102,9 @@ public class EventPublisherAspect implements ApplicationEventPublisherAware {
 @Value
 public class PartnerBlockedEvent implements DomainEvent {
     @NonNull
-    private Partner partner;
+    private Partner blockedPartner;
     @NonNull
-    private Partner publishUser;
+    private User publishUser;
 }
 ```
 
@@ -113,13 +113,13 @@ public class PartnerBlockedEvent implements DomainEvent {
 `Partner.java`
 ```java
 @Entity
-public class Partner {
+public class Partner implements User {
     // ...
     /**
      * 현 협력사를 차단
      * @param user 차단하는 사용자
      */
-    public void block(Partner user) {
+    public void block(User user) {
         // 자기자신을 차단할 수 없음
         if (partnerNo.equals(user.getPartnerNo())) {
             throw new ImpossibleBlockException("Can't block myself : " + userId);
@@ -134,14 +134,14 @@ public class Partner {
 
 * Entity(도메인 객체) 내에서 실제 구상 이벤트를 발행!!!
 
-`PartnerEventHandler.java`
+`PartnerEventSubscriber.java`
 ```java
 /**
- * 협력사 도메인 이벤트 처리 컴포넌트
+ * 협력사 도메인 이벤트 구독 컴포넌트
  */
 @Component
 @Slf4j
-public class PartnerEventHandler {
+public class PartnerEventSubscriber {
     private final CompanyCommander companyCommander;
 
     @Autowired
@@ -150,17 +150,17 @@ public class PartnerEventHandler {
     }
 
     /**
-     * 협력사 차단 이벤트 처리 - 동일 트랜잭션 내 처리(BEFORE_COMMIT)
+     * 협력사 차단 이벤트 구독 처리 - 동일 트랜잭션 내 처리(BEFORE_COMMIT)
      * <p>
      *     협력사가 관리하는 하위 업체들을 상위 업체들로 이관
      * </p>
      * @param event 협력사 차단 이벤트
      */
     @TransactionalEventListener(phase = TransactionPhase.BEFORE_COMMIT)
-    public void handle(PartnerBlockedEvent event) {
+    public void subscribe(PartnerBlockedEvent event) {
         // 차단된 협력사
-        Partner partner = event.getPartner();
-        companyCommander.moveCompanies(partner);
+        Partner blockedPartner = event.getBlockedPartner();
+        companyCommander.moveCompanies(blockedPartner);
         // ...
         // 구독 내 이벤트 발행이므로 정상적으로 발행되지 않음 !!!
         anotherPatner.block(event.getPublishUser());
