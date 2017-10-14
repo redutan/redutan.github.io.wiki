@@ -145,7 +145,7 @@ public class PartnerEventSubscriber {
     private final CompanyCommander companyCommander;
 
     @Autowired
-    public PartnerEventHandler(CompanyCommander companyCommander) {
+    public PartnerEventSubscriber(CompanyCommander companyCommander) {
         this.companyCommander = companyCommander;
     }
 
