@@ -1,10 +1,12 @@
 본 문서는 QueryDsl를 더 Type-safety 하게 쓸수 있는 팁을 정리하는 문서임.
 
-# Projections.constructor
+# Projections.constructor vs @QueryProjection
 
 * `Projections.constructor` 를 사용하는 경우 생성자의 시그네쳐가 변경되는 경우 컴파일 시 오류를 찾을 수 없음.
 
 ## AS-IS
+
+**Projections.constructor**
 
 `PartnerRepository.java`
 ```java
@@ -18,6 +20,8 @@ return from(partner, company)
 ```
 
 ## TO-BE
+
+**@QueryProjection**
 
 `PartnerRepository.java`
 ```java
