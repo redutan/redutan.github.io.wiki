@@ -1,6 +1,6 @@
 # Domain event sequence diagram example
 
-![Domain event sequence diagram example](http://www.plantuml.com/plantuml/svg/ZL1B3i8W4Dtt52nrWGTecYviJ5nw1Gf49mBJq6bDRo_zYfQ52pBXVGT4H-WwMskV2KdeMML0Eyh20HhOJNXoWMl210cDSCHMy6nGFhMwzADUeYEFPkKcy2gSCi4yH_9ouV9wD1wEOo7qWlJMiioFKg4Lu9Z1EyWT6_VdJhzsULyBBbZ1KwJI_tZvLXq_BvykxQdfQWFj8v6L9LoyhD26xnp2i04AEHPxFOEWs_XxVfMfl8BlLD4YlzmR)
+![Domain event sequence diagram example](http://www.plantuml.com/plantuml/svg/ZL193i8m3Bpt5Jd28H-eK0zKt95uGP9QO974LPeKzVUaAwKBuc1PcXdFs1R1amr6Wak4ykHOhX6iJsAXRzXLE6yZLyQE2ajXFHl1ioRrXE9Ijtf5rZlI8zU1jo0hvR3rxbrvDj2fR6SFnpOJQ-5X2XhwHrcG4MYPfZkg5JjV8RNmMlbzxJXW9xv55l3FB9-Y5nUcPP0QgmU3JhxqMlvZ6-PPJYR-k8dD25j4MqCrz212DN_OKhbZUU8huUpINzpEvcl56m00)
 
 # Domain event configuration
 
@@ -187,11 +187,12 @@ public class PartnerEventSubscriber {
 
 ```
 @startuml
+autonumber@startuml
 autonumber
 actor Client
 entity Partner
 participant  PartnerBlockedEvent
-control PartnerEventHandler
+control PartnerEventSubscriber
 Client->Partner:block()
 activate Partner
 Partner->Partner:domain logic
@@ -199,10 +200,13 @@ Partner->PartnerBlockedEvent:new
 activate PartnerBlockedEvent
 Partner<-PartnerBlockedEvent
 deactivate PartnerBlockedEvent
-Partner-->PartnerEventHandler:Events.publish
-deactivate Partner
-PartnerEventHandler->CompanyCommander:moveCompanies()
+Partner-->PartnerEventSubscriber:publish event
+activate PartnerEventSubscriber
+PartnerEventSubscriber->CompanyCommander:moveCompanies()
 activate CompanyCommander
-PartnerEventHandler<-CompanyCommander
+PartnerEventSubscriber<-CompanyCommander
 deactivate CompanyCommander
-@enduml```
+deactivate PartnerEventSubscriber
+deactivate Partner
+@enduml
+```
