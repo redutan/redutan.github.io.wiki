@@ -42,7 +42,7 @@ return from(partner, company)
 
 `PartnerSummary.java`
 ```java
-@Value
+@Value    // !!
 public class PartnerSummary {
     @QueryProjection    // !!
     public PartnerSummary(Partner partner, Company company) {
