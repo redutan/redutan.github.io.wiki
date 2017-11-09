@@ -10,3 +10,4 @@
 
 [Install](Install)
 * [Scouter Install](Scouter-Install)
+* [Arcus Install](Arcus-Install)
