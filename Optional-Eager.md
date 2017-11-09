@@ -137,6 +137,10 @@ public class Ad {
 
 * `@NamedEntityGraph` 설정이 핵심. 해당 부분에서 `Ad -> Company -> Partner` 까지 객체그래프 설정
 
+# Eager By hibernate
+
+// TODO
+
 # PlantUml
 
 ## Partner, Company and Ad
