@@ -132,7 +132,12 @@ net_collector_tcp_port=6100
 # Scouter Name(Default : tomcat1)
 obj_name=sample-web # 적절하게 바꿔준다.
 
-hook_method_patterns=com.sample*.* # 적절하게 바꿔준다.
+#hook_method_patterns=com.sample*.* # 적절하게 바꿔준다.
+hook_method_patterns=com.domain*Controller.*,com.domain*Service.*,com.domain*Assembler.*,com.domain*Factory.*,com.domain*Aspect.*,com.domain*Subscriber.*,com.domain*Component.*,com.domain*ControllerAdvice.*, \
+com.zaxxer.hikari.HikariDataSource.getConnection,com.zaxxer.hikari.pool.HikariPool.getConnection,com.zaxxer.hikari.pool.HikariProxyConnection.setReadOnly,com.zaxxer.hikari.pool.HikariProxyConnection.isReadOnly,com.zaxxer.hikari.pool.ProxyConnection.close
+
+hook_exception_handler_method_patterns=com.domain*ControllerAdvice.*
+
 profile_http_parameter_enabled=true
 profile_http_header_enabled=true
 profile_fullstack_hooked_exception_enabled=true
