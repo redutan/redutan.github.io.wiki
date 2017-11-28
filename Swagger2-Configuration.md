@@ -127,7 +127,7 @@ public class Swagger2Configuration {
     }
 
     @Bean
-    public Docket curatorApi() {
+    public Docket userApi() {
         return globalConfiguration(
             new Docket(DocumentationType.SWAGGER_2)
                 .groupName("Example SNS API - User")
@@ -194,7 +194,7 @@ public class UserRestController {
     @PutMapping("/{userId}/introduction")
     public void modifyIntroduction(@ApiParam(value = "사용자아이디", required = true) @PathVariable("userId") String userId,
                                    @Valid @RequestBody UserIntroduction input) {
-        userService.modifyIntroduction(curatorId, input.getValue());
+        userService.modifyIntroduction(userId, input.getValue());
     }
 
     /**
@@ -215,8 +215,8 @@ public class UserRestController {
     }
 
     private URI getLocation(Page page, UriComponentsBuilder uriComponentsBuilder) {
-        return uriComponentsBuilder.path("/pages/{curatorMemberId}/")
-                                   .buildAndExpand(curator.getCuratorMemberId())
+        return uriComponentsBuilder.path("/pages/{pageId}/")
+                                   .buildAndExpand(page.getPageId())
                                    .toUri();
     }
 }
