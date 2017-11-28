@@ -9,8 +9,8 @@
 * [Domain-Event-on-Springframework](Domain-Event-on-Springframework) 
 
 [Install](Install)
-* [Scouter Install](Scouter-Install)
-* [Arcus Install](Arcus-Install)
+* [Scouter-Install](Scouter-Install)
+* [Arcus-Install](Arcus-Install)
 
-[Spring Boot](String-Boot)
-* [Swagger2 Configuration](Swagger2-Configuration)
+[Spring-Boot](String-Boot)
+* [Swagger2-Configuration](Swagger2-Configuration)
