@@ -173,8 +173,8 @@ public class UserRestController {
         @ApiImplicitParam(name = "size", required = false, defaultValue = "10", dataType = "number", paramType = "query")
     })
     @GetMapping("")
-    public Page<UserRowDto> getBundlePosts(UserSearch search,
-                                           @PageableDefault Pageable pageable) {
+    public Page<UserRowDto> list(UserSearch search,
+                                 @PageableDefault Pageable pageable) {
         return userService.getUserRows(search, pageable);
     }
 
