@@ -111,8 +111,8 @@ public class MemberRestControllerTest {
 ## V1_0.adoc
 
 ```adoc
-= Loopin Story API Document v1.0
-AMP 매거진 파트 <dl_magazine_dev@amp.co.kr>
+= 도메인 API Document v1.0
+도메인개발팀 <dev@domain.com>
 :doctype: book
 :icons: font
 :source-highlighter: highlightjs
