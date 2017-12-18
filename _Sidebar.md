@@ -14,4 +14,4 @@
 
 [Spring-Boot](String-Boot)
 * [Swagger2-Configuration](Swagger2-Configuration)
-* [spring-restdocs-boilerplate](spring-restdocs-boilerplate)
+* [Spring-Restdocs-Boilerplate](Spring-Restdocs-Boilerplate)
