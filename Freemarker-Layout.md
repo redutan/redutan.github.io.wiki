@@ -60,9 +60,9 @@
 <script type="text/javascript" async>
     console.log("javascript!!!")
 </script>
-<@/layout.script>
+</@layout.script>
 
 <@layout.content>
     <p>내용</p>
-<@/layout.content>
+</@layout.content>
 ```
