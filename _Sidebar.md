@@ -1,17 +1,20 @@
-[JPA Tips](JPA-Tips-(Lombok,-...))
+JPA Tips
 * [JPA-Create-And-Update](JPA-Create-And-Update-Value)
 * [Optional-Eager](Optional-Eager)
 * [QueryDsl-Configuration](QueryDsl-Configuration-(Gradle,-IDEA))
 * [QueryDsl-More-Type-safety](QueryDsl-More-Type-safety)
 * [QueryDsl-SubQuery](QueryDsl-SubQuery)
 
-[DDD](DDD)
+DDD
 * [Domain-Event-on-Springframework](Domain-Event-on-Springframework) 
 
 [Install](Install)
 * [Scouter-Install](Scouter-Install)
 * [Arcus-Install](Arcus-Install)
 
-[Spring-Boot](String-Boot)
+Spring-Boot
 * [Swagger2-Configuration](Swagger2-Configuration)
 * [Spring-Restdocs-Configuration](Spring-Restdocs-Configuration)
+
+Etc
+* [Freemarker-Layout](Freemarker-Layout)
