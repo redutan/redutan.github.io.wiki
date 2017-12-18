@@ -1,4 +1,4 @@
-# layout.ftl
+# /layout/default.ftl
 
 ```html
 <#macro script>
@@ -50,10 +50,10 @@
 </#macro>
 ```
 
-# content.ftl
+# /content/content.ftl
 
 ```html
-<#import "../layout/pc.ftl" as layout>
+<#import "../layout/default.ftl" as layout>
 <#import "/spring.ftl" as spring>
 
 <@layout.script>
