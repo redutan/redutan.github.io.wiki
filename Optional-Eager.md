@@ -35,6 +35,8 @@ public NoticeRepositoryImpl extends BaseRepositorySupport implements NoticeCusto
     }
 ```
 
+> 만약 모든 join에 대해서 즉시로딩 전략을 취하고 싶으면 `fetchAll()` 연산자를 사용
+
 `BaseRepositorySupport.java`
 ```java
 /**
