@@ -314,3 +314,52 @@ let a = 5, b = 10;
 console.log(a);    // 10
 console.log(b);    // 5
 ```
+
+# 함수
+
+## 함수와 매개변수
+
+**call by value**
+
+```js
+function f(x) {
+    console.log(`f 내부: x = ${x}`);
+    x = 5;
+    console.log(`f 내부: x = ${x} (할당 후)`);
+}
+
+let x = 3;
+console.log(`f를 호출하기 전: x = ${x}`);
+f(x)
+console.log(`f를 호출한 다음: x = ${x}`);
+```
+
+*결과*
+
+```
+f를 호출하기 전: x = 3
+f 내부: x = 3
+f 내부: x = 5 (할당 후)
+f를 호출한 다음: x = 3
+```
+
+**call by reference**
+
+```js
+function f(o) {
+    o.message = `f 안에서 수정함 (이전 값: '${o.messsage}')`;
+}
+let o = {
+    message: "초기 값"
+};
+console.log(`f를 호출하기 전: o.message = "${o.message}"`);
+f(o);
+console.log(`f를 호출한 다음: o.message = "${o.message}"`);
+```
+
+*결과*
+
+```
+f를 호출하기 전: o.message = "초기값"
+f를 호출한 다음: o.message = "f 안에서 수정함 (이전값: '초기 값');
+```
