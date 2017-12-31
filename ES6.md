@@ -261,3 +261,56 @@ console.log(`Stopped at ${n}`);
 ```js
 const options = suppliedOptions || { name: "Default" };
 ```
+
+### 쉼표 연산자.
+
+```js
+let x = 0, y = 10, z;
+z = (x++, y++);                      // z = x, z = y
+consol.log(`${x}, ${y}, ${z}`);      // 1, 11, 10
+```
+
+## 연산자 그룹
+
+### typeof
+
+```js
+typeof undefined       // "undefined"
+typeof null            // "object" !!!
+typeof {}              // "object"
+typeof []              // "object" !!!
+typeof true            // "boolean"
+typeof 1               // "number"
+typeof ""              // "string"
+typeof Symbol()        // "symbol"
+typeof function() {}   // "function"
+```
+
+## 해체 할당(destructuring assignment)
+
+```js
+const obj = { b: 2, c: 3, d: 4 };
+
+// 해체 할당
+const {a, b, c} = obj;
+console.log(a);    // undefined
+console.log(b);    // 2
+console.log(c);    // 3
+console.log(d);    // ReferenceError: "d"는 정의되지 않았습니다.
+```
+
+```js
+const arr = [1, 2, 3, 4, 5];
+
+let [x, y, ...rest] = arr;
+console.log(x);    // 1
+console.log(y);    // 2
+console.log(rest); // [3, 4, 5]
+```
+
+```js
+let a = 5, b = 10;
+[a, b] = [b, a]
+console.log(a);    // 10
+console.log(b);    // 5
+```
