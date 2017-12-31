@@ -17,7 +17,7 @@ Spring-Boot
 * [Spring-Restdocs-Configuration](Spring-Restdocs-Configuration)
 
 JavaScript
-* ES6
+* [ES6](ES6)
 * [Npm-Basic](Npm-Basic)
 
 Etc
