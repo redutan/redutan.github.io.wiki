@@ -113,8 +113,8 @@ const result2 = 3 * '30';    // 90
 ## Symbol
 
 ```js
-const RED = Symbol('The color of a sunset!");
-const ORANGE = Symbol('The color of a sunset!");
+const RED = Symbol('The color of a sunset!');
+const ORANGE = Symbol('The color of a sunset!');
 RED !== ORANGE  // true; 심볼은 서로 다릅니다.
 ```
 
@@ -225,6 +225,39 @@ while(true) {
 console.log(`Stopped at ${n}`);
 ```
 *output* : 무한루프가 돈다.
-```
 
+```js
+let n = 0;
+while(true) {
+    n += 0.1;
+    if (Math.abs(n - 0.3) < Number.EPSILON) break;
+}
+console.log(`Stopped at ${n}`);
+```
+*ouput* : `Stopped at 0.30000000000000004`
+
+## 논리 연산자
+
+### 거짓 같은 값
+
+* `undefined`
+* `null`
+* `false`
+* `0`
+* `NaN`
+* `""`(빈 문자열)
+
+### 참 같은 값
+
+* 모든 객체, `valueOf()`메서드를 호출했을 때 **`false`를 반환하는 객체도 참 같은 값**에 속합니다.
+* 배열, 빈 배열도 참 같은 값에 속합니다. 하지만 **`[]`(빈 배열 리터럴)는 거짓 같은 값**
+* 공백만 있는 문자열(`" "` 등)
+* 문자열 `"false"` !!!
+
+## boolean 연산자
+
+### Default pattern
+
+```js
+const options = suppliedOptions || { name: "Default" };
 ```
