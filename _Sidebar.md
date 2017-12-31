@@ -1,4 +1,4 @@
-JPA Tips
+1. JPA Tips
 * [JPA-Create-And-Update](JPA-Create-And-Update-Value)
 * [Optional-Eager](Optional-Eager)
 * [QueryDsl-Configuration](QueryDsl-Configuration-(Gradle,-IDEA))
@@ -17,6 +17,7 @@ Spring-Boot
 * [Spring-Restdocs-Configuration](Spring-Restdocs-Configuration)
 
 JavaScript
+* ES6
 * [Npm-Basic](Npm-Basic)
 
 Etc
