@@ -363,3 +363,32 @@ console.log(`f를 호출한 다음: o.message = "${o.message}"`);
 f를 호출하기 전: o.message = "초기값"
 f를 호출한 다음: o.message = "f 안에서 수정함 (이전값: '초기 값');
 ```
+
+### 매개변수 해제
+
+**객체**
+
+```js
+function getSentence({ subject, verb, object }) {
+    return `${subject} ${verb} ${object}`;
+}
+
+const o = {
+    subject: "I",
+    verb: "love",
+    object: "JavaScript",
+}
+
+getSentence(o);    // "I love JavaScript"
+```
+
+**배열**
+
+```js
+function getSentence([ subject, verb, object ]) {
+    return `${subject} ${verb} ${object}`;
+}
+
+const arr = ["I", "love", "JavaScript"];
+getSentence(arr);    // "I love JavaScript"
+```
