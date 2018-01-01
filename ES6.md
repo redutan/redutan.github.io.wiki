@@ -392,3 +392,31 @@ function getSentence([ subject, verb, object ]) {
 const arr = ["I", "love", "JavaScript"];
 getSentence(arr);    // "I love JavaScript"
 ```
+
+**확산연산자**
+
+```js
+function addPrefix(prefix, ...words) {
+    // 나중에 더 좋은 방법을 배웁니다.
+    const prefixedWords = [];
+    for(let i = 0; i < words.length; i++) {
+        prefixedWords[i] = prefix + words[i];
+    }
+    return prefixedWords;
+}
+
+addPrefix("con", "vers", "vex");    // ["converse", "convex"]
+```
+
+### 매개변수 기본값
+
+```js
+function f(a, b = "default", c = 3) {
+    return `${a} - ${b} = ${c}`;
+}
+
+f(5, 6, 7);    // "5 - 6 - 7"
+f(5, 6);       // "5 - 6 - 3"
+f(5);          // "5 - default - 3"
+f();           // "undefined - default - 3"
+```
