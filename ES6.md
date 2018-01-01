@@ -420,3 +420,13 @@ f(5, 6);       // "5 - 6 - 3"
 f(5);          // "5 - default - 3"
 f();           // "undefined - default - 3"
 ```
+
+## 객체의 프로퍼티인 함수
+
+```js
+const o = {
+    name: "Wallace",
+    es5Method: function() { return "Woof!"; },
+    es6Method() { return "Woof!"; },
+};
+```
