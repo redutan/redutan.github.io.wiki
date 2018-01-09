@@ -169,8 +169,8 @@ public class UserRestController {
      */
     @ApiOperation("사용자들 페이징 조회")
     @ApiImplicitParams({
-        @ApiImplicitParam(name = "page", required = false, defaultValue = "0", dataType = "number", paramType = "query"),
-        @ApiImplicitParam(name = "size", required = false, defaultValue = "10", dataType = "number", paramType = "query")
+        @ApiImplicitParam(name = "page", value = "페이지 번호(0base)", required = false, defaultValue = "0", dataType = "number", paramType = "query"),
+        @ApiImplicitParam(name = "size", value = "페이지 당 사이즈", required = false, defaultValue = "10", dataType = "number", paramType = "query")
     })
     @GetMapping("")
     public Page<UserRowDto> list(UserSearch search,
