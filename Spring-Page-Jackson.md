@@ -1,8 +1,6 @@
 # Pages
 
 ```java
-package com.amp.podcast.front.infra;
-
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import org.springframework.data.domain.Page;
