@@ -51,7 +51,7 @@
     <module name="UnusedImports"/>
 
     <module name="PackageName">
-      <property name="format" value="^(com\.amp\.){1}([a-z])+(\.[a-z_][a-z0-9_]*)*$"/>
+      <property name="format" value="^(com\.domain\.){1}([a-z])+(\.[a-z_][a-z0-9_]*)*$"/>
       <message key="name.invalidPattern" value="Package name ''{0}'' must match pattern ''{1}''."/>
     </module>
     <module name="TypeName">
