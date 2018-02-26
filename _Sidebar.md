@@ -17,6 +17,9 @@ Spring-Boot
 * [Spring-Restdocs-Configuration](Spring-Restdocs-Configuration)
 * [Spring-Page-Jackson](Spring-Page-Jackson)
 
+Spring-Cloud
+* [Spring-Cloud-Zuul](Spring-Cloud-Zuul)
+
 JavaScript
 * [ES6](ES6)
 * [Npm-Basic](Npm-Basic)
