@@ -32,4 +32,4 @@ Shell
 Etc
 * [Freemarker-Layout](Freemarker-Layout)
 * [SonarQube-Guide](SonarQube-Guide)
-* [Checkstyle-Confiuration](Checkstyle-Confiuration)
+* [Checkstyle-Configuration](Checkstyle-Configuration)
