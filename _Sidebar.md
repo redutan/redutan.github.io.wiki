@@ -1,4 +1,4 @@
-1. JPA Tips
+JPA
 * [JPA-Create-And-Update](JPA-Create-And-Update-Value)
 * [Optional-Eager](Optional-Eager)
 * [QueryDsl-Configuration](QueryDsl-Configuration-(Gradle,-IDEA))
@@ -8,7 +8,7 @@
 DDD
 * [Domain-Event-on-Springframework](Domain-Event-on-Springframework) 
 
-[Install](Install)
+Install
 * [Scouter-Install](Scouter-Install)
 * [Arcus-Install](Arcus-Install)
 
@@ -26,7 +26,7 @@ JavaScript
 * [ES6](ES6)
 * [Npm-Basic](Npm-Basic)
 
-Shell
+Bash
 * [Add-Change-Hosts](Add-Change-Host)
 
 Etc
