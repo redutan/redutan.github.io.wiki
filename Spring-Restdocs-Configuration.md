@@ -1,5 +1,10 @@
 # gradle
 
+## TODO
+
+> spring-boot를 이용할 시 `RestDocsMockMvcConfigurationCustomizer`를 이용한 간편한 설정이 가능한 것 같다.
+> 이것도 시도!!
+
 ## springRestdocs.gradle
 
 ```groovy
