@@ -3,7 +3,9 @@
 ## TODO
 
 > spring-boot를 이용할 시 `RestDocsMockMvcConfigurationCustomizer`를 이용한 간편한 설정이 가능한 것 같다.
-> 이것도 시도!!
+> 이것도 시도!! 
+
+* https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#boot-features-testing-spring-boot-applications-testing-autoconfigured-rest-docs-mock-mvc
 
 ## springRestdocs.gradle
 
