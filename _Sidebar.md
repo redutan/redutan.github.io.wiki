@@ -29,6 +29,9 @@ JavaScript
 Bash
 * [Add-Change-Hosts](Add-Change-Host)
 
+Gradle
+* [Code-Quality](Code-Quality)
+
 Etc
 * [Freemarker-Layout](Freemarker-Layout)
 * [SonarQube-Guide](SonarQube-Guide)
