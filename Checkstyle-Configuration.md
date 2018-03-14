@@ -8,8 +8,6 @@
   <property name="severity" value="warning"/>
   <property name="charset" value="utf-8"/>
   <module name="TreeWalker">
-    <module name="FileContentsHolder"/>
-    <property name="tabWidth" value="4"/>
     <module name="IllegalTokenText">
       <property name="tokens" value="STRING_LITERAL, CHAR_LITERAL"/>
       <property name="format" value="\\u00(08|09|0(a|A)|0(c|C)|0(d|D)|22|27|5(C|c))|\\(0(10|11|12|14|15|42|47)|134)"/>
