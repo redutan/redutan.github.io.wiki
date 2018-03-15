@@ -107,7 +107,7 @@ Google Checks가 너무 엄격해서 상당히 완화시킴
       <property name="tokens" value="BAND, BOR, BSR, BXOR, DIV, EQUAL, GE, GT, LAND, LE, LITERAL_INSTANCEOF, LOR, LT, MINUS, MOD, NOT_EQUAL, PLUS, QUESTION, SL, SR, STAR "/>
     </module>
     <module name="EmptyForIteratorPad"/>
+    <module name="SuppressionCommentFilter"/>
   </module>
-  <module name="SuppressionCommentFilter"/>
 </module>
 ```
