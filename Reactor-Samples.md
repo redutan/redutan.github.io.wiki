@@ -76,9 +76,9 @@ public class MainDetail {
             Mono.just(messageId)
                 .map(this::getMessageByApi)
                 .retryWhen(
-                        Retry.anyOf(WaitingException.class)
-                             .fixedBackoff(Duration.ofMillis(gapMillis))
-                             .retryMax(retryMax)
+                        Retry.anyOf(WaitingException.class)               // 이 예외가 있으면 retry
+                             .fixedBackoff(Duration.ofMillis(gapMillis))  // gapMillis 간격으로 
+                             .retryMax(retryMax)                          // retryMax 만큼 retry
                              .doOnRetry(this::logRetry))
                 .doOnError(this::logError)
                 .onErrorReturn(PushMessageResponse.EMPTY)
@@ -87,5 +87,25 @@ public class MainDetail {
 
     if (FAIL == response.getStatus()) {
         pushFailNotificator.send(new ContactMessagePushFail(message));
+    }
+//...
+    private void logError(Throwable error) {
+        if (log.isWarnEnabled()) {
+            log.warn("PushFailCallbackPostExecutor Error : " + error.getMessage(), error);
+        }
+    }
+
+    private void logRetry(RetryContext<Object> context) {
+        if (log.isInfoEnabled()) {
+            log.info("Retry {} times. exception = {}", context.iteration(), context.exception().getMessage());
+        }
+    }
+
+    private PushMessageResponse getMessageByApi(Long messageId) {
+        PushMessageResponse response = client.getMessage(messageId);
+        if (WAIT == response.getStatus()) {
+            throw new WaitingException();    // 조건에 만족하지 못하는 경우 특정 예외 발생(그래야지 retry됨)
+        }
+        return response;
     }
 ```
