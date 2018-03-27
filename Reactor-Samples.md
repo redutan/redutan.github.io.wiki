@@ -3,7 +3,7 @@
 `Flux<PodCast>` 에서 각 PodCast 별로 다시 조회(api)한 후 조건(오디오 채널인가?)에 따라서 필터링
 
 ```java
-    // 병렬처리 = flatMap + defer + scheduler(immediate)
+    // 병렬처리 = flatMap & defer + scheduler(immediate)
     private List<PodCast> filterAudioPodtyCasts(List<PodCast> casts) {
         return Flux.fromIterable(casts)
                    .flatMap(cast -> monoPodCastAndAudio(cast)) 
@@ -27,6 +27,7 @@
 태그, 포스트, 뉴스, 랭킹 등 메인화면에 노출되는 여러가지 API를 한 번에 호출해서 조합
 
 ```java
+        // 병렬처리 = zip + TupleUtils.function & defer + scheduler(immediate)
         return Mono.zip(tags(), posts(accessMemberId), news(), rankings(accessMemberId), curators(accessMemberId))
                    .map(TupleUtils.function(MainDetail::new))
                    .doOnError(this::logError)
@@ -65,9 +66,9 @@ public class MainDetail {
 
 # Retry
 
-푸시메시지를 발송한 후 푸시메시지가 정상적으로 발송되었는지 확인
+푸시메시지를 발송한 후 푸시메시지가 정상적으로 발송되었는지 확인. 만약 푸시가 정상적으로 발송되지 않았으면 푸시실패 발행
 
-만약 푸시가 정상적으로 발송되지 않았으면 푸시실패 발행
+* **Thread.sleep** 없이 처리 가능
 
 ```java
     Long messageId = messageIdGetter.getMessageId();
