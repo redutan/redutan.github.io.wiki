@@ -1,14 +1,72 @@
-# N개 조회 후 조합
+# N개 병렬 조회
 
-`Flux<Model>` 에서 각 `Model`에 대한 추가속성을 조회(api)해서 `Flux<CompositeModel>`로 변환 후 반환
+`Flux<PodCast>` 에서 각 PodCast 별로 다시 조회(api)한 후 조건(오디오 채널인가?)에 따라서 필터링
+
+```java
+    // 병렬처리 = flatMap + defer + scheduler(immediate)
+    private List<PodCast> filterAudioPodtyCasts(List<PodCast> casts) {
+        return Flux.fromIterable(casts)
+                   .flatMap(cast -> monoPodCastAndAudio(cast)) 
+                   .filter(PodCastAndAudio::isAudio)
+                   .map(PodtyCastAndAudio::getCast)
+                   .collect(toList())
+                   .blockOptional()
+                   .orElseGet(Collections::emptyList);
+    }
+
+    private Mono<PodCastAndAudio> monoPodCastAndAudio(PodCast cast) {
+        Long castId = cast.getCastId();
+        return Mono.defer(() -> Mono.just(audioChannelChecker.isAudio(castId)))
+                   .subscribeOn(Schedulers.immediate())
+                   .map(isAudio -> new PodCastAndAudio(cast, isAudio));
+    }
+```
 
 # 다양한 모델을 조회 후 조합
 
-뉴스, 포스트, 큐레이터 등 메인화면에 노출되는 여러가지 API를 한 번에 호출해서 조합
+태그, 포스트, 뉴스, 랭킹 등 메인화면에 노출되는 여러가지 API를 한 번에 호출해서 조합
+
+```java
+        return Mono.zip(tags(), posts(accessMemberId), news(), rankings(accessMemberId), curators(accessMemberId))
+                   .map(TupleUtils.function(MainDetail::new))
+                   .doOnError(this::logError)
+                   .onErrorReturn(MainDetail.EMPTY)
+                   // 예외를 원하지 않는다면 .timeout 도 좋은 방법
+                   .blockOptional(Duration.ofMillis(5000))    
+                   .orElse(MainDetail.EMPTY);
+//...
+    private Mono<List<RecommendTagRow>> tags() {
+        return Mono.defer(() -> Mono.just(recommendTagQuerier.getRecommendTags()))
+                   .subscribeOn(Schedulers.elastic())
+                   .doOnError(this::logError)
+                   .onErrorReturn(emptyList());
+
+    }
+```
+
+```java
+@Getter
+@ToString
+@NoArgsConstructor
+@AllArgsConstructor
+public class MainDetail {
+    public static final MainDetail EMPTY = new MainDetail(emptyList(),
+                                                          emptyList(),
+                                                          NewsStandDto.EMPTY,
+                                                          emptyList(),
+                                                          emptyList());
+
+    private List<RecommendTagRow> tags;
+    private List<PostDetail> posts;
+    private NewsStandDto news;
+    private List<PostDetail> rankings;
+    private List<RecommendCuratorRow> curators;
+```
 
 # Retry
 
 푸시메시지를 발송한 후 푸시메시지가 정상적으로 발송되었는지 확인
+
 만약 푸시가 정상적으로 발송되지 않았으면 푸시실패 발행
 
 ```java
