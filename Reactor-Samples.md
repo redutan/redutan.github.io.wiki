@@ -13,7 +13,7 @@
 
 ```java
     Long messageId = messageIdGetter.getMessageId();
-    ToastCloudPushMessageResponse response =
+    PushMessageResponse response =
             Mono.just(messageId)
                 .map(this::getMessageByApi)
                 .retryWhen(
@@ -21,9 +21,9 @@
                              .fixedBackoff(Duration.ofMillis(gapMillis))
                              .retryMax(retryMax)
                              .doOnRetry(this::logRetry))
-                .onErrorReturn(ToastCloudPushMessageResponse.EMPTY)
+                .onErrorReturn(PushMessageResponse.EMPTY)
                 .blockOptional()
-                .orElse(ToastCloudPushMessageResponse.EMPTY);
+                .orElse(PushMessageResponse.EMPTY);
 
     if (FAIL == response.getStatus()) {
         pushFailNotificator.send(new ContactMessagePushFail(message));
