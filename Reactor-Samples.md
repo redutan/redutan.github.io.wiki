@@ -21,6 +21,7 @@
                              .fixedBackoff(Duration.ofMillis(gapMillis))
                              .retryMax(retryMax)
                              .doOnRetry(this::logRetry))
+                .doOnError(this::logError)
                 .onErrorReturn(PushMessageResponse.EMPTY)
                 .blockOptional()
                 .orElse(PushMessageResponse.EMPTY);
