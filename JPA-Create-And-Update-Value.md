@@ -30,7 +30,7 @@ class BaseEntity {
 class JpaConfig {
     @Bean
     public AuditorAware<AuditableUser> auditorProvider() {
-        return new MyAuditorAware(); // AuditorAware 의 구현체 객체 생성
+        return new MyAuditorAware(); // 사용자 조회 용
     }
 }
 ```
