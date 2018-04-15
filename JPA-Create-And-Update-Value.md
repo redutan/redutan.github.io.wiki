@@ -7,7 +7,32 @@
   * 개인적으로는 권장하지 않음
 
 ```java
-// TODO
+@Getter
+@ToString
+@EqualsAndHashCode
+@MappedSuperclass
+@EntityListeners(AuditingEntityListener.class)
+class BaseEntity {
+    @CreatedBy
+    private Long createdUserId
+    @CreatedDate
+    private Date createdAt;
+    @LastModifiedBy
+    private Long lastModifiedUserId
+    @LastModifiedDate
+    private Date lastModified;
+}
+```
+
+```java
+@Configuration
+@EnableJpaAuditing // 이 설정이 있어야지 위 어노테이션이 정상작동
+class JpaConfig {
+    @Bean
+    public AuditorAware<AuditableUser> auditorProvider() {
+        return new MyAuditorAware(); // AuditorAware 의 구현체 객체 생성
+    }
+}
 ```
 
 ## `CreateAndUpdate`
