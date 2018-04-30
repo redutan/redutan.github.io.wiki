@@ -1,5 +1,41 @@
-# build.gradle
+# Dependencies
 
+*pom.xml*
+```xml
+    <properties>
+        ...
+        <swagger2.version>2.9.0</swagger2.version>
+    </properties>
+
+    <dependencies>
+        ...
+        <dependency>
+            <groupId>io.springfox</groupId>
+            <artifactId>springfox-swagger2</artifactId>
+            <version>${swagger2.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>io.springfox</groupId>
+            <artifactId>springfox-swagger-ui</artifactId>
+            <version>${swagger2.version}</version>
+        </dependency>
+    </dependencies>
+
+    <dependencyManagement>
+        <dependencies>
+            ...
+            <dependency>
+                <groupId>com.google.guava</groupId>
+                <artifactId>guava</artifactId>
+                <version>24.1-jre</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+```
+
+*2.9.0 버전으로 추가 시 `guava` 버전 충돌이 발생하므로 의존성 재정의 요망*
+
+*build.gradle*
 ```groovy
 ext['springfoxVersion'] = '2.7.0'
 
@@ -9,6 +45,8 @@ dependencies {
 //    compile "io.springfox.ui:springfox-swagger-ui-rfc6570:1.0.0"   // incubating
 }
 ```
+
+
 
 # Swagger2Configuration.java
 
