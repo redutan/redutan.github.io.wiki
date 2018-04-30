@@ -48,10 +48,6 @@ public class Entity {
 
 ### TO-BE
 
-`build.gradle`
-```groovy
-compile "org.hibernate:hibernate-java8"
-```
 > 최소 hibernate 5.x 이상이 요구
 
 ```java
