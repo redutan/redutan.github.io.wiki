@@ -37,3 +37,6 @@ Etc
 * [SonarQube-Guide](SonarQube-Guide)
 * [Checkstyle-Configuration](Checkstyle-Configuration)
 * [Reactor-Samples](Reactor-Samples)
+
+
+TODO http://zoltanaltfatter.com/2017/06/09/publishing-domain-events-from-aggregate-roots/
