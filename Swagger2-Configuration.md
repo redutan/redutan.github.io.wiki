@@ -33,7 +33,7 @@
     </dependencyManagement>
 ```
 
-*2.9.0 버전으로 추가 시 `guava` 버전 충돌이 발생하므로 의존성 재정의 요망*
+* *2.9.0 버전으로 추가 시 `guava` 버전 충돌이 발생하므로 의존성 재정의 요망*
 
 *build.gradle*
 ```groovy
