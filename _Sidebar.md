@@ -32,6 +32,9 @@ Bash
 Gradle
 * [Code-Quality](Code-Quality)
 
+Test
+* [Spock-Maven](Spock-Maven)
+
 Etc
 * [Freemarker-Layout](Freemarker-Layout)
 * [SonarQube-Guide](SonarQube-Guide)
