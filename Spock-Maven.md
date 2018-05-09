@@ -149,3 +149,54 @@ class WikiServiceSpec extends Specification {
 
 * `mvn clean test` : only unit-test
 * `mvn clean verify` : unit-test + integration-test
+
+## With sonar
+
+*pom.xml*
+
+```xml
+    <profiles>
+        <!-- sonar -->
+        <profile>
+            <id>sonar</id>
+            <properties>
+                <sonar.tests>src/test/java,src/test/groovy</sonar.tests>
+                <sonar.exclusions>'**/*Config.java','**/*Application.java','**/*Dto.java','**/model/Q**.java'</sonar.exclusions>
+            </properties>
+            <build>
+                <plugins>
+                    <!-- sonarqube -->
+                    <plugin>
+                        <groupId>org.sonarsource.scanner.maven</groupId>
+                        <artifactId>sonar-maven-plugin</artifactId>
+                        <version>3.4.0.905</version>
+                    </plugin>
+                    <!-- jacoco -->
+                    <plugin>
+                        <groupId>org.jacoco</groupId>
+                        <artifactId>jacoco-maven-plugin</artifactId>
+                        <version>0.8.1</version>
+                        <configuration>
+                            <append>true</append>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>agent</id>
+                                <goals>
+                                    <goal>prepare-agent</goal>
+                                </goals>
+                            </execution>
+                            <execution>
+                                <id>jacoco-report</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>report</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+```
