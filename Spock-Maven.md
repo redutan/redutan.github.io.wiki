@@ -1,3 +1,8 @@
+## Maven Execution
+
+* `mvn clean test` : only unit-test
+* `mvn clean verify` : unit-test + integration-test
+
 ## pom.xml
 
 ```xml
@@ -144,11 +149,6 @@ class WikiServiceSpec extends Specification {
     }
 }
 ```
-
-## Maven
-
-* `mvn clean test` : only unit-test
-* `mvn clean verify` : unit-test + integration-test
 
 ## With sonar
 
