@@ -68,6 +68,7 @@ public class MainDetail {
 
 ```java
     private void setLatestReferenceDatas(Wiki wiki, PageContentReferencesHolder holder) {
+        // block 없이 비동기적으로 데이터들를 한 번에 조회. 단, 모든 정보를 다 조회할 때 까지 block 한다.
         Mono.zip(getMemberMap(wiki, holder),                                // member
                  getMemberGroupMap(wiki, holder))                           // memberGroup
             .blockOptional()
