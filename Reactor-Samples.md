@@ -16,7 +16,7 @@
 
     private Mono<PodCastAndAudio> monoPodCastAndAudio(PodCast cast) {
         Long castId = cast.getCastId();
-        return Mono.defer(() -> Mono.just(audioChannelChecker.isAudio(castId)))
+        return Mono.fromCallable(() -> audioChannelChecker.isAudio(castId))
                    .subscribeOn(Schedulers.immediate())
                    .map(isAudio -> new PodCastAndAudio(cast, isAudio));
     }
@@ -37,7 +37,7 @@
                    .orElse(MainDetail.EMPTY);
 //...
     private Mono<List<RecommendTagRow>> tags() {
-        return Mono.defer(() -> Mono.just(recommendTagQuerier.getRecommendTags()))
+        return Mono.fromCallable(() -> recommendTagQuerier.getRecommendTags())
                    .subscribeOn(Schedulers.elastic())
                    .doOnError(this::logError)
                    .onErrorReturn(emptyList());
