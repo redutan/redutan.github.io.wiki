@@ -64,6 +64,33 @@ public class MainDetail {
     private List<RecommendCuratorRow> curators;
 ```
 
+# 다양한 모델을 조회 후 명령(setAllDatas)
+
+```java
+    private void setLatestReferenceDatas(Wiki wiki, PageContentReferencesHolder holder) {
+        Mono.zip(getMemberMap(wiki, holder),                                // member
+                 getMemberGroupMap(wiki, holder))                           // memberGroup
+            .blockOptional()
+            .ifPresent(TupleUtils.consumer(holder::setAllDatas));
+    }
+    Mono<Map<Long, TenantMember>> getMemberMap(Wiki wiki, PageContentReferencesHolder holder) {
+        if (!holder.hasReferences(PageContentReference.MEMBER)) {
+            return Mono.just(emptyMap());
+        }
+        Set<Long> orgMemberIds = holder.ids(PageContentReference.MEMBER);
+        return Mono.fromCallable(() -> accountService.getTenantMemberMap(wiki.getTenantId(), orgMemberIds))
+                   .subscribeOn(Schedulers.elastic());
+    }
+
+class PageContentReferencesHolder {
+    void setAllDatas(Map<Long, TenantMember> memberMap, Map<Long, ProjectMemberGroup> memberGroupMap) {
+        this.memberMap = memberMap;
+        this.memberGroupMap = memberGroupMap;
+    }
+    // ...
+}
+```
+
 # Retry
 
 푸시메시지를 발송한 후 푸시메시지가 정상적으로 발송되었는지 확인. 만약 푸시가 정상적으로 발송되지 않았으면 푸시실패 발행
