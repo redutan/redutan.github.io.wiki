@@ -26,9 +26,6 @@ JavaScript
 * [ES6](ES6)
 * [Npm-Basic](Npm-Basic)
 
-Bash
-* [Add-Change-Hosts](Add-Change-Host)
-
 Gradle
 * [Code-Quality](Code-Quality)
 
@@ -37,6 +34,9 @@ Test
 
 Linux
 * [Linux-Commands](Linux-Commands)
+* Bash
+  * [Add-Change-Hosts](Add-Change-Host)
+
 
 Etc
 * [Freemarker-Layout](Freemarker-Layout)
