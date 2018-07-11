@@ -8,4 +8,11 @@
 
 ```bash
 $ nmap -p 1024-65535 10.10.10.10
+
+Starting Nmap ...
+Namp scan report for 10.10.10.10
+PORT     STATE    SERVICE
+1433/tcp filtered ms-sql-s
+1521/tcp filtered oracle
+...
 ```
