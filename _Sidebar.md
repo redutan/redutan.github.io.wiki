@@ -17,7 +17,7 @@ Spring-Boot
 * [Spring-Restdocs-Configuration](Spring-Restdocs-Configuration)
 * [Spring-Page-Jackson](Spring-Page-Jackson)
 * [JSR310-Guide](JSR310-Guide)
-* [logback-sring.xml](logback-sring.xml)
+* [logback-spring.xml](logback-spring.xml)
 
 Spring-Cloud
 * [Spring-Cloud-Zuul](Spring-Cloud-Zuul)
