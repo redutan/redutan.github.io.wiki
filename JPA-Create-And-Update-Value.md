@@ -1,4 +1,4 @@
-# Create And Update 전략 비교
+## Create And Update 비교
 
 ## 상속
 
