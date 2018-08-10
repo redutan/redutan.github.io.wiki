@@ -1,3 +1,41 @@
+# Simple
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+
+    <springProperty name="APPLICATION_NAME" source="spring.application.name" defaultValue="@project.name@"/>
+    <springProperty name="VERSION" source="project.version" defaultValue="@project.version@"/>
+    <springProperty name="APPKEY" source="lck.appKey" defaultValue="?????"/>
+    <springProperty name="PHASE" source="common.env" defaultValue="unknown"/>
+
+    <springProfile name="remote-logging">
+        <appender name="lck-appender" class="???.LogAggregateAppender">
+            <filter class="ch.qos.logback.classic.filter.ThresholdFilter">
+                <level>WARN</level>
+            </filter>
+            <param name="collectorUrl" value="http://aggregate.log.com"/>
+            <param name="appKey" value="${APPKEY}"/>
+            <param name="version" value="${VERSION}"/>
+            <param name="logSource" value="${APPLICATION_NAME}"/>
+            <param name="logType" value="${PHASE}"/>
+            <param name="errorCodeType" value="default"/>
+            <param name="enable" value="true"/>
+            <param name="debug" value="false"/>
+        </appender>
+    </springProfile>
+
+    <springProfile name="remote-logging">
+        <root>
+            <appender-ref ref="lck-appender"/>
+        </root>
+    </springProfile>
+</configuration>
+```
+
+# Custom
+
 ```xml
 <configuration>
     <!-- reference : https://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-logging.html -->
