@@ -10,6 +10,7 @@ DDD
 
 Install
 * [Scouter-Install](Scouter-Install)
+* [Scouter-Paper-Install](Scouter-Paper-Install)
 * [Arcus-Install](Arcus-Install)
 
 Spring
