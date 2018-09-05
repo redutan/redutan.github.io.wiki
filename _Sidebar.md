@@ -24,6 +24,7 @@ Spring-Boot
 * [logback-spring.xml](logback-spring.xml)
 * [WebMvcUtils.java](WebMvcUtils.java)
 * [Spring-Boot-Properties](Spring-Boot-Properties)
+* [Spring-Boot-Hidden-Gems](Spring-Boot-Hidden-Gems)
 
 Spring-Cloud
 * [Spring-Cloud-Zuul](Spring-Cloud-Zuul)
