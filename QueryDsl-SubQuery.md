@@ -121,3 +121,10 @@ WHERE recommend_id = (
        AND cr.save_type_code = 'REAL'
 )
 ```
+
+# Impossible
+
+* From 절에 서브쿼리
+* Union
+
+`JPASQLQuery`를 이용하면 가능하나, 그럴거면 그냥 Native Query를 쓰는 것을 추천
