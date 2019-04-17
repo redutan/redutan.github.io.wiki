@@ -137,3 +137,33 @@ class PageContentReferencesHolder {
         return response;
     }
 ```
+
+# Usage Schedulers.new____ 
+
+```java
+public class PageEventAssembler implements AutoCloseable {
+    ...
+    private final Scheduler rowScheduler = Schedulers.newElastic("page-event-row");
+
+    ...
+    private Mono<PageEventRow> monoPageEventRow(Tenant tenant, PageEvent source, OrganizationMember member) {
+        return Mono.fromCallable(() -> {
+            PageEventRow.Body body = toBody(tenant, source, member);
+            PageEventRow.Creator creator = toCreator(tenant, source);
+            return new PageEventRow(source.getEventId(), source.getPageId(), body,
+                                    ZonedDateTime.of(source.getCreatedAt(), member.getZone()), creator);
+        })
+                   .doOnError(this::logError)
+                   .onErrorReturn(PageEventRow.EMPTY)
+                   .subscribeOn(rowScheduler);  // .subscribeOn(Schedulers.newElasitc("page-event-row")); <- 이건 쓰레드 무한 증가 오류가 발생하게됨
+    }
+
+    @Override
+    public void close() {
+        if (rowScheduler.isDisposed()) {
+            return;
+        }
+        rowScheduler.dispose();
+    }
+}
+```
