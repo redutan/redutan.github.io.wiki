@@ -138,7 +138,7 @@ class PageContentReferencesHolder {
     }
 ```
 
-# Usage Schedulers.new____ 
+# `Usage new[Elastic|...]`
 
 ```java
 public class PageEventAssembler implements AutoCloseable {
