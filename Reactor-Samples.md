@@ -155,7 +155,8 @@ public class PageEventAssembler implements AutoCloseable {
         })
                    .doOnError(this::logError)
                    .onErrorReturn(PageEventRow.EMPTY)
-                   .subscribeOn(rowScheduler);  // .subscribeOn(Schedulers.newElasitc("page-event-row")); <- 이건 쓰레드 무한 증가 오류가 발생하게됨
+                // .subscribeOn(Schedulers.newElasitc("page-event-row")); <- 이건 쓰레드 무한 증가 오류가 발생하게됨
+                   .subscribeOn(rowScheduler);  
     }
 
     @Override
