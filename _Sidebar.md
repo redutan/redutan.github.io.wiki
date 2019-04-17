@@ -44,6 +44,7 @@ Test
 
 Linux
 * [Linux-Commands](Linux-Commands)
+* [nc](nc)
 * Bash
   * [Add-Change-Hosts](Add-Change-Host)
 
