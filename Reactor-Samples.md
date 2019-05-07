@@ -1,23 +1,22 @@
-# N개 병렬 조회
+# N개 병렬 조회 (+ 순서보장)
 
 `Flux<PodCast>` 에서 각 PodCast 별로 다시 조회(api)한 후 조건(오디오 채널인가?)에 따라서 필터링
 
 ```java
-    // 병렬처리 = flatMap & defer + scheduler(immediate)
+    // 병렬처리 = flatMapSequential + callable + scheduler
     private List<PodCast> filterAudioPodtyCasts(List<PodCast> casts) {
         return Flux.fromIterable(casts)
-                   .flatMap(cast -> monoPodCastAndAudio(cast)) 
+                   .flatMapSequential(cast -> monoPodCastAndAudio(cast)) 
                    .filter(PodCastAndAudio::isAudio)
                    .map(PodtyCastAndAudio::getCast)
-                   .collect(toList())
-                   .blockOptional()
-                   .orElseGet(Collections::emptyList);
+                   .collectList()
+                   .block(Duration.ofSeconds(13));
     }
 
     private Mono<PodCastAndAudio> monoPodCastAndAudio(PodCast cast) {
         Long castId = cast.getCastId();
         return Mono.fromCallable(() -> audioChannelChecker.isAudio(castId))
-                   .subscribeOn(Schedulers.immediate())
+                   .subscribeOn(Schedulers.elastic())
                    .map(isAudio -> new PodCastAndAudio(cast, isAudio));
     }
 ```
