@@ -31,6 +31,7 @@ Spring-Boot
 
 Spring-Cloud
 * [Spring-Cloud-Zuul](Spring-Cloud-Zuul)
+* [Spring-Cloud-Hystrix](Spring-Cloud-Hystrix)
 
 JavaScript
 * [ES6](ES6)
