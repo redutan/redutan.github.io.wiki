@@ -83,6 +83,26 @@ $ cd ~/apps/scouter/server
 $ ./stop.sh
 ```
 
+## Scouter Collector Confi
+
+```properties
+server_id=sample
+net_tcp_listen_port=6100
+net_udp_listen_port=6100
+db_dir=/scouter-fs/sample/db
+log_dir=/scouter-fs/sample/log
+log_keep_days=7
+
+mgr_purge_profile_keep_days=7
+mgr_purge_xlog_keep_days=7
+mgr_purge_counter_keep_days=7
+
+# web-api
+net_http_server_enabled=true
+net_http_api_enabled=true
+net_http_port=6180
+```
+
 # Tomcat(Java) Monitoring
 
 * 모니터링할 톰켓이 실행되는 장비에 접근
@@ -136,7 +156,8 @@ obj_name=sample-web # 적절하게 바꿔준다.
 hook_method_patterns=com.domain*Controller.*,com.domain*Service.*,com.domain*Assembler.*,com.domain*Factory.*,com.domain*Aspect.*,com.domain*Subscriber.*,com.domain*Component.*,com.domain*ControllerAdvice.*, \
 com.zaxxer.hikari.HikariDataSource.getConnection,com.zaxxer.hikari.pool.HikariPool.getConnection,com.zaxxer.hikari.pool.HikariProxyConnection.setReadOnly,com.zaxxer.hikari.pool.HikariProxyConnection.isReadOnly,com.zaxxer.hikari.pool.ProxyConnection.close
 
-hook_exception_handler_method_patterns=com.domain*ControllerAdvice.*
+hook_exception_handler_method_patterns=com.domain*ControllerAdvice.*,com.domain*DefaultAsyncUncaughtExceptionHandler.*
+hook_method_access_none_enabled=true
 
 profile_http_parameter_enabled=true
 profile_http_header_enabled=true
