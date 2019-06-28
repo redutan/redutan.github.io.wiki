@@ -32,7 +32,10 @@ Spring-Boot
 
 Spring-Cloud
 * [Spring-Cloud-Zuul](Spring-Cloud-Zuul)
+* [Spring-Cloud-Feign](Spring-Cloud-Feign)
 * [Spring-Cloud-Hystrix](Spring-Cloud-Hystrix)
+* [Spring-Cloud-Consul](Spring-Cloud-Consul)
+* [Spring-Cloud-Ribbon](Spring-Cloud-Ribbon)
 
 JavaScript
 * [ES6](ES6)
