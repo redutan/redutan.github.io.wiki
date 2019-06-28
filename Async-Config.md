@@ -15,7 +15,7 @@ public class AsyncConfig implements AsyncConfigurer {
         executor.setCorePoolSize(200);
         executor.setMaxPoolSize(200);
         executor.setQueueCapacity(400);
-        executor.setThreadNamePrefix("WikiAsync-");
+        executor.setThreadNamePrefix("MyAppAsync-");
         executor.setWaitForTasksToCompleteOnShutdown(true);
         executor.setRejectedExecutionHandler(new ThreadPoolExecutor.AbortPolicy());
         executor.initialize();
