@@ -1,5 +1,6 @@
 JAVA
 * [JVM-Options](JVM-Options)
+* [Troubleshooting](JVM-Troubleshooting)
 
 JPA
 * [JPA-Create-And-Update](JPA-Create-And-Update-Value)
