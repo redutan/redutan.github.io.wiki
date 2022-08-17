@@ -8,6 +8,22 @@ bash인 경우
   * `~/.bashrc`
     * `~/.bash_aliases`(if exists)
 
+## 스크립트
+
+```bash
+# 스크립트 작성 및 /bin/sh 또는 /bin/bash 를 통해 실행
+$ /bin/sh test1.sh
+# 실행퍼미션을통한직접실행
+$ chmod +x test1.sh 
+$ ./test1.sh
+# 이때, 해당 쉘 스크립트의 속성을 첫 줄에 정의 (she(#)bang(!) 또는 shabang, hashbang) 
+- #!/bin/bash
+- #!/usr/bin/perl
+- #!/usr/bin/python
+#shebang 무시하고 직접 실행
+$ bash -m test1.sh
+```
+
 # Shell Keymap
 
 - `Ctrl + L`: 현재 입력 글자들은 남겨둔 채 'clear' 실행
