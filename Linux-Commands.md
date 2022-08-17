@@ -1,3 +1,13 @@
+# 쉘 로그인 시 기동 순서
+
+bash인 경우
+* `/etc/profile`
+  * `/etc/profile.d/*.sh`
+  * `/etc/bash.bashrc`
+* `~/.profile`
+  * `~/.bashrc`
+    * `~/.bash_aliases`(if exists)
+
 # Shell Keymap
 
 - `Ctrl + L`: 현재 입력 글자들은 남겨둔 채 'clear' 실행
