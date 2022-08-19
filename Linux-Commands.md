@@ -84,6 +84,44 @@ $ cat << end > hello.txt
 
 # Pipeline(`|`)
 
+# `find`
+
+```bash
+#내 현재 디렉토리에서 확장자가 .txt 인 파일을 찾는 법
+$ find *.txt
+#내 현재 디렉토리에서부터 확장자가 .txt 인 파일을 찾는 법
+$ find . -name “*.txt”
+#내 현재 디렉토리에서 파일명이 hello로 시작하는 “파일” 만 찾는 법
+$ find . -name “hello*” -type f
+#내 현재 디렉토리에서 디렉토리명이 dir 로 시작하는 “디렉토리” 만 찾는 법 • find . -name “dir*” -type d
+내 현재 디렉토리에서 용량이 100,000,000바이트 (100M) 보다 큰 파일 찾는 법
+• find . -size +100000000c <-- 여기 100000000c 대신 100000k 또는 100M 사용 가능
+최근 생성된 파일만 찾아보기 (2020년 5월 15일 이후 변경된 파일
+• find -newerct “15 May 2020” -ls <-- 여기 newerct 대신 newermt 로 할 경우 최근 변경된 최근 2일에서 5일 사이에 변경된 파일 찾기
+• find . -mtime +2 -a -mtime -5 -ls
+```
+
+## stat
+
+- Access: 파일에 최근 접근 시간
+  - 논란이 있음. 고전적으로는 read 시에도 올라갔으나 지금은 옵션을 통해서 다소 변경됨
+- Modify: 파일의 내용 변경 시간
+- Change: 파일의 수정 시간
+  - inode 관점에서의 변화 시간 - 생성, 변경, 속성수정 등
+- Birth: 생성
+
+```bash
+$ stat hello2.txt
+  File: hello2.txt
+  Size: 0         	Blocks: 0          IO Block: 4096   regular empty file
+Device: fd00h/64768d	Inode: 274693      Links: 1
+Access: (0664/-rw-rw-r--)  Uid: ( 1000/  jordan)   Gid: ( 1000/  jordan)
+Access: 2022-08-12 00:25:52.460811416 +0000
+Modify: 2022-08-12 00:25:52.460811416 +0000
+Change: 2022-08-12 00:26:07.680853040 +0000
+ Birth: 2022-08-12 00:25:52.460811416 +0000
+```
+
 # nmap
 
 서버 사이에서 ACL을 포트 범위로 검사
