@@ -37,6 +37,7 @@ Spring-Cloud
 * [Spring-Cloud-Hystrix](Spring-Cloud-Hystrix)
 * [Spring-Cloud-Consul](Spring-Cloud-Consul)
 * [Spring-Cloud-Ribbon](Spring-Cloud-Ribbon)
+* [Spring-Clout-CircuitBreaker](Spring-Clout-CircuitBreaker)
 
 JavaScript
 * [ES6](ES6)
