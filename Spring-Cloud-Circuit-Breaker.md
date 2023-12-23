@@ -18,9 +18,13 @@
 현재는 [resilience4j](https://github.com/resilience4j/resilience4j) 구현체를 가장 많이 사용하고 있음 
 * https://resilience4j.readme.io/docs/circuitbreaker
 
+좋은 읽을거리
+* https://velog.io/@akfls221/resilience4j-%EB%A1%9C-%EC%95%8C%EC%95%84%EB%B3%B4%EB%8A%94-%EC%84%9C%ED%82%B7%EB%B8%8C%EB%A0%88%EC%9D%B4%EC%BB%A4%ED%8C%A8%ED%84%B4CircuitBreaker
+
 ```kts
 implementation("org.springframework.cloud:spring-cloud-starter-circuitbreaker-resilience4j")
 ```
+
 
 
 
