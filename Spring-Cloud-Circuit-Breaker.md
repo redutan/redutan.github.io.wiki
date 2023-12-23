@@ -25,7 +25,7 @@
 implementation("org.springframework.cloud:spring-cloud-starter-circuitbreaker-resilience4j")
 ```
 
-* 설정 예시 (open-feign과 조합)
+* spring boot Config 예시 (open-feign과 조합)
 ```yml
 resilience4j:
   circuitbreaker: # https://resilience4j.readme.io/docs/circuitbreaker#create-and-configure-a-circuitbreaker
@@ -93,9 +93,3 @@ spring:
           pool-reuse-policy: fifo
           pool-concurrency-policy: strict
 ```
-
-
-
-
-
-'
