@@ -78,9 +78,9 @@ spring:
             connect-timeout: 2000
             read-timeout: 8000
           naver:
-            url: ${application.bgms.api-url}
+            url: ${application.naver-open-api.origin} # 따로 정의해 둠
           kakao:
-            url: ${application.kakao-api.openlink-url}
+            url: ${application.kakao-open-api.origin} # 따로 정의해 둠
             read-timeout: 10000
       compression:
         request:
