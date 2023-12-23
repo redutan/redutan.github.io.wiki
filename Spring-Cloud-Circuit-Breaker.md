@@ -25,7 +25,77 @@
 implementation("org.springframework.cloud:spring-cloud-starter-circuitbreaker-resilience4j")
 ```
 
+* 설정 예시 (open-feign과 조합)
+```yml
+resilience4j:
+  circuitbreaker: # https://resilience4j.readme.io/docs/circuitbreaker#create-and-configure-a-circuitbreaker
+    configs:
+      default:
+        sliding-window-type: time_based # 시간 기반 윈도우 슬라이드 설정(default: count_based)
+        sliding-window-size: 30 # 한 슬라이드 단위는 30초(default:100)
+        minimum-number-of-calls: 10 # 최소 호출 개수. 이 이상 호출되어야지 오류 여부를 판단할 수 있다. (default: 100)
+        slow-call-rate-threshold: 75 # slow-call 비율 임계치(%).(default: 100) slow-call이 이 임계치를 넘어가면 OPEN 된다.
+        slow-call-duration-threshold: 6s # slow-call 로 판단하는 대기시간 임계치
+        wait-duration-in-open-state: 15s # OPEN -> HALF_OPEN 으로 전환되기 전에 대기시간 (default: 60s)
+        permitted-number-of-calls-in-half-open-state: # HALF_OPEN 시 허용되는 호출 수 (default: 10)
+        ignore-exceptions: # 해당 예외는 장애로 판단하지 않음.(애플리케이션 내에서 400 계열로 발생할 수 있는 상황)
+          - com.sample.exception.InternalApiClientException
+      kakao:
+        base-config: default
+      naver:
+        base-config: default
+        slow-call-duration-threshold: 8s
+    instances:
+      default:
+        base-config: default
+
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 9s # slowCallDurationThreshold보다는 크게 설정되어야 함. 그리고 feign read-timeout 보다 짧아야함
+        cancel-running-future: true
+      naver:
+        base-config: default
+        timeout-duration: 11s
+      kakao:
+        base-config: default
+        timeout-duration: 11s
+
+spring:
+  cloud:
+    circuitbreaker:
+      resilience4j:
+        disable-time-limiter: true  # spring-boot 3.1.x 에서 사용 예정
+    openfeign:
+      circuitbreaker:
+        enabled: true
+        group:
+          enabled: true # 그룹 별로 관리.(모든 메서드에 대해서 관리힘들어서 개인적으로 선호함 특히 openfeign 통합 시)
+      client:
+        config:
+          default:
+            logger-level: basic
+            connect-timeout: 2000
+            read-timeout: 8000
+          naver:
+            url: ${application.bgms.api-url}
+          kakao:
+            url: ${application.kakao-api.openlink-url}
+            read-timeout: 10000
+      compression:
+        request:
+          enabled: true
+        response:
+          enabled: true
+      httpclient:
+        hc5: # hc5가 좋은 것 같음. ok-http의 경우에는 네이티브 자원 사용하는지라 장애 요소가 있음.
+          enabled: true
+          pool-reuse-policy: fifo
+          pool-concurrency-policy: strict
+```
 
 
 
 
+
+'
